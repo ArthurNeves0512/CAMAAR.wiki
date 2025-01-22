@@ -26,23 +26,109 @@ O projeto visa a criação de um Sistema para avaliação de atividades acadêmi
 
 - **Funcionalidade 1: Redefinição de senha- André Filipe**  
   **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
-  - 🔑 _[Regra 2]_
+  - 🔑 1-Solicitação de redefinição de senha com email válido:
+        O usuário deve inserir um email válido na página de redefinição de senha.
+	O sistema deve verificar se o email está presente no banco de dados.
+	Se o email for válido, o sistema envia um link para a página de troca de senha.
+	O usuário é redirecionado para a página de troca de senha, onde ele pode definir uma nova senha.
+  
+  - 🔑 2-Redefinição de senha com nova senha:
+        O usuário deve inserir uma nova senha na página de troca de senha.
+	O sistema atualiza a senha do usuário.
+ 
+  - 🔑 3-Solicitação de redefinição de senha com email inválido:
+        Caso o usuário insira um email inválido na página de redefinição de senha.
+	O sistema verifica se o email está presente no banco de dados.
+	Se o email não for encontrado, o sistema deve exibir uma mensagem de erro 
+ 
+  - 🔑 4-Segurança e privacidade:
+        O sistema não exibe nenhuma informação confidencial sobre a conta do usuário, como a senha atual.
+	O processo de redefinição de senha deve ser transparente, garantindo que apenas o usuário autorizado tenha acesso à funcionalidade de alteração 
+        de senha.
+
 
 - **Funcionalidade 2: Sistema de Login- André Filipe**  
   **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
-  - 🔑 _[Regra 2]_
+  - 🔑 1-Login bem-sucedido com e-mail:
+	O usuário deve estar na página de login.
+	O sistema valida o e-mail e a senha inseridos.
+	Se o e-mail e a senha forem válidos e correspondem ao cadastro, o usuário é redirecionado para a página inicial.
+  
+   - 🔑 2-Login bem-sucedido com matrícula:
+	O usuário deve estar na página de login.
+	O sistema valida tambem a matrícula e a senha inseridas.
+	Se a matrícula e a senha forem válidas, o usuário é redirecionado para a página inicial.
 
+    - 🔑 3-Usuário professor e admin acessa o sistema:
+	Se o usuário é um professor com o atributo "administrador" marcado como verdadeiro.
+	Após o login bem-sucedido, o sistema valida as permissões de administrador.
+	O sistema exibe a opção "Gerenciamento" no menu lateral do professor administrador.
+     
+    - 🔑 4-Usuário professor não admin acessa o sistema:
+	Se o usuário é um professor com o atributo "administrador" marcado como falso.
+	Após o login bem-sucedido, o sistema valida as permissões de administrador.
+        O sistema não exibe a opção "Gerenciamento" no menu lateral do professor não administrador.
+
+    - 🔑 5-Login com credenciais inválidas:
+	O usuário deve estar na página de login.
+	O sistema valida o e-mail ou matrícula e a senha inseridos.
+	Se as credenciais não forem válidas (não correspondem a nenhum usuario cadastrado no banco de dados), o sistema mantém o usuário na página de 
+        login.
+	O sistema exibe uma mensagem de erro para Email ou senha inválidos.
 - **Funcionalidade 3: Gerar relatório do administrador- André Filipe**  
   **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
-  - 🔑 _[Regra 2]_
+  - 🔑1-Geração de CSV para formulários com respostas:
+	Quando o administrador seleciona um formulário que contém perguntas e respostas associadas, e clica para gerar um arquivo csv o sistema deve 
+        gerar um arquivo CSV contendo as perguntas e respostas do formulario.
+	O nome do arquivo CSV gerado será formatado nesse padrao relatorio_formulario_Turma_X.csv, onde X é o nome da turma associada ao formulário.
+  
+   - 🔑 2-Mensagem de erro para formulários sem respostas:
+	Quando o administrador seleciona um formulário que não possui respostas associadas, o sistema deve exibir uma mensagem de erro informando que 
+        "Este formulário não possui resultados para exportar."
+	Não deve ser gerado ou baixado nenhum arquivo CSV.
+    
+   - 🔑 3-Formulário sem perguntas:
+	Se o formulário não tiver perguntas cadastradas, ele também não deve gerar um arquivo CSV.
+	O sistema deve exibir a mesma mensagem de erro: "Este formulário não possui resultados para exportar."
+ 
+   - 🔑 4-Exportação de dados:
+	A exportação de dados em formato CSV deve incluir todas as respostas registradas até o momento.
+
+    - 🔑 5-Autorização do Administrador:
+	Apenas administradores devem ter permissão para acessar a funcionalidade de exportação para CSV.
+	O sistema deve verificar que o usuário está autenticado como administrador antes de permitir a exportação de resultados.
+
+    - 🔑 6-Formatação do CSV:
+	O arquivo CSV gerado deve estar corretamente formatado e com as colunas correspondentes a perguntas e respostas, para garantir a legibilidade e 
+        uso adequado dos dados exportados.
 
 - **Funcionalidade 4: Responder formulário- André Filipe**  
   **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
-  - 🔑 _[Regra 2]_
+  - 🔑 1-Acesso ao questionário:
+	O participante deve estar logado no sistema.
+	O participante deve estar na página inicial.
+	O sistema exibe a lista de formulários disponíveis para as turmas em que o participante está matriculado.
+	Ao clicar no link do questionário correspondente à turma do participante ele é redirecionado para a página de preenchimento do questionário dessa 
+        turma.
+
+  - 🔑 2-Preenchimento e envio do questionário com sucesso:
+	O participante visualiza todas as perguntas do questionário da sua turma.
+	O participante deve preencher todas as perguntas obrigatórias.
+	O participante deve enviar suas respostas clicando no botão "Enviar Resposta".
+	O sistema valida se todas as perguntas obrigatórias foram preenchidas.
+	Se todas as perguntas obrigatórias forem respondidas, o sistema registra as respostas e exibe uma mensagem de sucesso.
+ 
+ - 🔑 3-Tentativa de envio sem preencher todas as perguntas obrigatórias:
+	O participante visualiza todas as perguntas do questionário.
+	caso o participante tente enviar o questionário sem preencher algumas das perguntas obrigatórias.
+	O sistema detecta que algumas perguntas obrigatórias estão em branco.
+	O sistema exibe a mensagem de erro solicitando a o participante responder todos os campos obrigatorios.
+	O questionário não é enviado caso esses campos estejam vazios e as respostas não são registradas.
+ 
+- 🔑 4-Segurança e integridade dos dados:
+	O sistema garante que apenas respostas válidas e completas sejam registradas.
+	O sistema impede o envio de questionários incompletos.
+	As respostas dos participantes são registradas de forma segura e confidencial no banco de dados.
 
 
 - **Funcionalidade 5: Criação de formulario- Arthur Neves**  
