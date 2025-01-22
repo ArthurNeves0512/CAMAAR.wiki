@@ -75,6 +75,7 @@ O projeto visa a criação de um Sistema para avaliação de atividades acadêmi
 	Se as credenciais não forem válidas (não correspondem a nenhum usuario cadastrado no banco de dados), o sistema mantém o usuário na página de 
         login.
 	O sistema exibe uma mensagem de erro para Email ou senha inválidos.
+
 - **Funcionalidade 3: Gerar relatório do administrador- André Filipe**  
   **Regras de Negócio**:
   - 🔑1-Geração de CSV para formulários com respostas:
@@ -173,8 +174,36 @@ O projeto visa a criação de um Sistema para avaliação de atividades acadêmi
 
 - **Funcionalidade 13: Sistema de definição de senha- Gustavo Freitas**  
   **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
-  - 🔑 _[Regra 2]_
+  - 🔑 Regra 1: Validade do Link de Definição de Senha
+     O link enviado no e-mail para definição de senha deve ser único e seguro, gerado especificamente para cada usuário.
+     O link deve possuir um período de validade configurável (e.g., 48 horas).
+     Após a expiração do link, ele deve se tornar inválido e não permitir mais a definição de senha.
+  -  🔑regra 2: Página de Definição de Senha
+     A página acessada através do link deve conter os campos "Nova Senha" e "Confirmar Senha".
+     Ambos os campos devem ser obrigatórios e devem atender aos critérios mínimos de segurança para senhas:
+     Ex Comprimento mínimo (e.g., 8 caracteres).
+     Contém pelo menos uma letra maiúscula, uma minúscula, um número e um caractere especial.
+   -  🔑 Regra 3: Validação de Dados na Definição de Senha
+     O sistema deve validar que:
+     Os campos "Nova Senha" e "Confirmar Senha" estão preenchidos.
+     Os valores dos dois campos são iguais.
+     A senha atende aos critérios mínimos de segurança.
+     Em caso de erro, o sistema deve exibir mensagens claras para o usuário corrigir o problema.
+     
+    - 🔑 Regra 4: Confirmação de Sucesso na Definição de Senha
+     Após a definição de senha bem-sucedida, o sistema deve:
+     Alterar o status do usuário para "Ativo", permitindo o acesso ao sistema.
+     Redirecionar o usuário para a página inicial ou exibir uma mensagem de confirmação de sucesso.
+
+    - 🔑 Regra 5: Link Expirado ou Inválido
+    Caso o usuário tente acessar um link expirado ou inválido, o sistema deve:
+    Exibir uma mensagem clara informando que o link não é mais válido.
+    Fornecer um botão ou link para que o usuário possa solicitar um novo e-mail de definição de senha.
+    -🔑 Regra 6: Reenvio de Link para Definição de Senha
+    O sistema deve permitir que o usuário solicite um novo link caso o anterior tenha expirado ou seja inválido.
+     Um novo link deve ser gerado e enviado imediatamente ao e-mail do usuário cadastrado.
+
+  
 
 - **Funcionalidade 14: Visualização de resultados dos formulários- Mateus Lucas**  
   **Regras de Negócio**:
