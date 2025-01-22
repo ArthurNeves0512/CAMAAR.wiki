@@ -158,8 +158,15 @@ O projeto visa a criação de um Sistema para avaliação de atividades acadêmi
 
 - **Funcionalidade 9: Sistema de gerenciamento por departamento- Cauã Lima**  
   **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
-  - 🔑 _[Regra 2]_
+  - 🔑 _[Regra 1]_ A página de resultados deve apresentar filtros obrigatórios para:
+Código da Turma: Identificador único da turma (e.g., "CIC1024").
+Semestre: Período acadêmico correspondente (e.g., "2024.1").
+  - 🔑 _[Regra 2]_ O administrador deve ser capaz de aplicar os filtros "Código" e "Semestre" para visualizar os resultados.
+Caso os filtros sejam aplicados com sucesso:
+Exibir os resultados correspondentes ao código e semestre selecionados.
+Caso nenhum dado seja encontrado para os filtros aplicados:
+Exibir mensagem: "Nenhum dado encontrado para os filtros aplicados."
+Exibir uma tabela de resultados vazia.
 
 - **Funcionalidade 10: Criar formulário de avaliação- Cauã Lima**  
   **Regras de Negócio**:
