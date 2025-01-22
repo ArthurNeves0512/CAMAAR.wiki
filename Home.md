@@ -181,20 +181,46 @@ O projeto visa a criação de um Sistema para avaliação de atividades acadêmi
   - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
   - 🔑 _[Regra 2]_
 
-- **Funcionalidade 14: Visualização de resultados dos formulários- Mateus Lucas**  
-  **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
-  - 🔑 _[Regra 2]_
+- **Funcionalidade 14: Visualização de resultados dos formulários - Mateus Lucas**  
 
-- **Funcionalidade 15: Atualizar base de dados com os dados do SIGAA- Mateus Lucas**  
   **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
-  - 🔑 _[Regra 2]_
+  - 🔑 **Permissão de Acesso**:  
+  Apenas um **Administrador** pode acessar a funcionalidade de visualização dos resultados dos formulários.  
+  - 🔑 **Geração de Relatório**:  
+  O **Administrador** pode **gerar relatórios** a partir das respostas de um formulário.  
+  Ao clicar no botão **"gerar relatório"**, o sistema deve **criar o relatório** com base nas respostas presentes no banco de dados.  
+  O relatório gerado deve ser **exibido ao Administrador**.  
+  - 🔑 **Tratamento de Erros**:  
+  Se não houver **dados suficientes** para gerar um relatório (por exemplo, se as respostas dos formulários não forem suficientes), o sistema deve 
+  **exibir uma mensagem de erro** informando a falha.  
+  O sistema deve **exibir a página inicial** de visualização dos formulários novamente após a falha na geração do relatório.  
 
-- **Funcionalidade 16: Criar template de formulário- Mateus Lucas**  
+- **Funcionalidade 15: Atualizar base de dados com os dados do SIGAA - Mateus Lucas**  
+
   **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
-  - 🔑 _[Regra 2]_
+  - 🔑 **Autenticação e Permissão**:  
+  Apenas um **Administrador** tem permissão para alterar dados no sistema.  
+  - 🔑 **Atualização de Dados**:  
+  O **Administrador** pode selecionar um dado específico no sistema (exemplo: `rootPassword`) e **atualizá-lo**.  
+  O dado deve ser **modificado corretamente** no banco de dados com a nova informação fornecida.  
+  Caso a alteração seja bem-sucedida, o sistema deve **informar o Administrador** que a alteração foi realizada com sucesso.  
+  - 🔑 **Tratamento de Erros**:  
+  Se ocorrer um erro no banco de dados ao tentar realizar a alteração, o sistema deve **notificar o Administrador** com uma mensagem de erro.  
+
+  - **Funcionalidade 16: Criar template de formulário - Mateus Lucas**  
+
+  **Regras de Negócio**:
+  - 🔑 **Permissão de Acesso**:  
+  Apenas um **Administrador** pode criar templates de formulários no sistema.  
+  - 🔑 **Criação de Templates**:  
+  O **Administrador** deve **fornecer as questões** para o novo template de formulário.  
+  O template é criado ao clicar no botão **"criar template"**.  
+  Após a criação, o sistema deve **exibir o template de formulário** criado, com as questões fornecidas.  
+  - 🔑 **Validação de Dados**:  
+  O sistema deve validar se **há questões suficientes** para criar o template.  
+  Se o **Administrador** tentar criar um template sem questões suficientes, o sistema deve **exibir uma mensagem de erro** informando que não é possível 
+  criar o template.  
+  O template deve ser exibido para o **Administrador** com a opção de adicionar mais questões, caso necessário.  
 
 ### 3️⃣ **Qual a política de branching utilizada pelo grupo?**
 
