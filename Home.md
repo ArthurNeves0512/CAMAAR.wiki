@@ -164,8 +164,35 @@ O projeto visa a criação de um Sistema para avaliação de atividades acadêmi
 
 - **Funcionalidade 11: Visualização de formularios para responder- Gustavo Freitas**  
   **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
-  - 🔑 _[Regra 2]_
+  - 🔑 Regra 1: Autenticação e Acesso
+
+   Apenas participantes autenticados podem acessar a página de "Formulários Não Respondidos".
+   O sistema deve verificar se o participante está matriculado em uma ou mais turmas para exibir formulários relacionados.
+  
+ - 🔑 Regra 2: Listagem de Formulários Não Respondidos
+
+   O sistema deve listar todos os formulários pendentes de resposta para as turmas nas quais o participante está matriculado.
+   Cada item da lista deve exibir:
+   O título do formulário.
+   O nome da turma à qual o formulário pertence.
+   Um botão ou link que redirecione o participante para responder ao formulário.
+   Formulários já respondidos pelo participante não devem aparecer na lista.
+
+- 🔑 Regra 3: Mensagem de Ausência de Formulários Pendentes
+  Caso não existam formulários pendentes para o participante, o sistema deve exibir uma mensagem informativa, como:
+  "Não há formulários pendentes para responder no momento."
+
+- 🔑 Regra 4: Tratamento de Erros no Carregamento
+  Caso ocorra um erro ao carregar os formulários, o sistema deve:
+  Exibir uma mensagem de erro clara e objetiva, como:
+  "Ocorreu um problema ao carregar os formulários. Por favor, tente novamente mais tarde."
+  Não exibir nenhum formulário na tela até que o problema seja resolvido.
+
+- 🔑 Regra 5: Segurança
+  O participante deve visualizar apenas formulários relacionados às turmas em que está matriculado.
+  O sistema deve validar o acesso antes de exibir os formulários, garantindo que o participante não visualize ou responda formulários de turmas não 
+  relacionadas.
+ 
 
 - **Funcionalidade 12: Cadastrar usuários do sistema- Gustavo Freitas**  
   **Regras de Negócio**:
