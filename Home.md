@@ -207,7 +207,7 @@ O projeto visa a criação de um Sistema para avaliação de atividades acadêmi
   - 🔑 **Tratamento de Erros**:  
   Se ocorrer um erro no banco de dados ao tentar realizar a alteração, o sistema deve **notificar o Administrador** com uma mensagem de erro.  
 
-  - **Funcionalidade 16: Criar template de formulário - Mateus Lucas**  
+- **Funcionalidade 16: Criar template de formulário - Mateus Lucas**  
 
   **Regras de Negócio**:
   - 🔑 **Permissão de Acesso**:  
