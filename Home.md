@@ -19,7 +19,7 @@ O projeto visa a criação de um Sistema para avaliação de atividades acadêmi
 
 ### 1️⃣ **Quem fez o papel de Scrum Master? E de Product Owner?**
 
-- **Scrum Master**: _[Nome do Scrum Master]_
+- **Scrum Master**: _Arthur Neves_
 - **Product Owner**: _[Nome do Product Owner]_
 
 ### 2️⃣ **Quais funcionalidades serão desenvolvidas? Quais serão as regras de negócio para cada funcionalidade?**
