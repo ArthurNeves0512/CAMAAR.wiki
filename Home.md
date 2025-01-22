@@ -197,7 +197,18 @@ O projeto visa a criação de um Sistema para avaliação de atividades acadêmi
 - **Funcionalidade 12: Cadastrar usuários do sistema- Gustavo Freitas**  
   **Regras de Negócio**:
   - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
-  - 🔑 _[Regra 2]_
+
+  - 🔑 _[Regra 2]_ O sistema deve validar o arquivo de importação para garantir que está no formato correto e contém todos os dados necessários.
+
+  - 🔑 _[Regra 3]_  Se o arquivo enviado for inválido (formato incorreto ou dados incompletos), o sistema deve exibir uma mensagem de erro clara, informando o motivo da falha.
+
+  - 🔑 _[Regra 4]_ Para cada participante incluído com sucesso no sistema, um e-mail contendo um link de definição de senha deve ser enviado automaticamente.
+
+  - 🔑 _[Regra 5]_ Participantes que ainda não definiram suas senhas aparecerão na lista de usuários pendentes até que concluam o cadastro.
+
+  - 🔑 _[Regra 6]_ O cadastro de um participante só será concluído quando ele acessar o link enviado por e-mail e definir sua senha com sucesso.
+
+  - 🔑 _[Regra 7]_ Em caso de erro interno ao processar o arquivo válido, o sistema não deve cadastrar os participantes e deve exibir uma mensagem de erro informando que a importação falhou.
 
 - **Funcionalidade 13: Sistema de definição de senha- Gustavo Freitas**  
   **Regras de Negócio**:
@@ -205,11 +216,13 @@ O projeto visa a criação de um Sistema para avaliação de atividades acadêmi
      O link enviado no e-mail para definição de senha deve ser único e seguro, gerado especificamente para cada usuário.
      O link deve possuir um período de validade configurável (e.g., 48 horas).
      Após a expiração do link, ele deve se tornar inválido e não permitir mais a definição de senha.
+
   -  🔑regra 2: Página de Definição de Senha
      A página acessada através do link deve conter os campos "Nova Senha" e "Confirmar Senha".
      Ambos os campos devem ser obrigatórios e devem atender aos critérios mínimos de segurança para senhas:
      Ex Comprimento mínimo (e.g., 8 caracteres).
      Contém pelo menos uma letra maiúscula, uma minúscula, um número e um caractere especial.
+
    -  🔑 Regra 3: Validação de Dados na Definição de Senha
      O sistema deve validar que:
      Os campos "Nova Senha" e "Confirmar Senha" estão preenchidos.
@@ -226,6 +239,7 @@ O projeto visa a criação de um Sistema para avaliação de atividades acadêmi
     Caso o usuário tente acessar um link expirado ou inválido, o sistema deve:
     Exibir uma mensagem clara informando que o link não é mais válido.
     Fornecer um botão ou link para que o usuário possa solicitar um novo e-mail de definição de senha.
+
     -🔑 Regra 6: Reenvio de Link para Definição de Senha
     O sistema deve permitir que o usuário solicite um novo link caso o anterior tenha expirado ou seja inválido.
      Um novo link deve ser gerado e enviado imediatamente ao e-mail do usuário cadastrado.
