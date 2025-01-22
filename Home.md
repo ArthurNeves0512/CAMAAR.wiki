@@ -148,8 +148,13 @@ O projeto visa a criação de um Sistema para avaliação de atividades acadêmi
 
 - **Funcionalidade 8: Visualização dos templates criados- Cauã Lima**  
   **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
-  - 🔑 _[Regra 2]_
+  - 🔑 _[Regra 1]_ Apenas administradores autenticados podem acessar a funcionalidade de gerenciamento de templates.
+  - 🔑 _[Regra 2]_ A lista de templates deve exibir:
+      Nome do template.  
+      Ícones de ações: "Editar" e "Excluir".
+  - 🔑 _[Regra 3]_ Ao clicar no ícone "Excluir" de um template:
+      O sistema deve exibir uma mensagem de confirmação: "Tem certeza de que deseja excluir o template 'Avaliação 1'?"
+      Caso confirmado, o template deve ser removido da lista, e a mensagem "Template 'Avaliação 1' excluído com sucesso" deve ser exibida.
 
 - **Funcionalidade 9: Sistema de gerenciamento por departamento- Cauã Lima**  
   **Regras de Negócio**:
