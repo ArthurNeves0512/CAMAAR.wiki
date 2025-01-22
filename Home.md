@@ -148,43 +148,18 @@ O projeto visa a criação de um Sistema para avaliação de atividades acadêmi
 
 - **Funcionalidade 8: Visualização dos templates criados- Cauã Lima**  
   **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ Apenas administradores autenticados podem acessar a funcionalidade de gerenciamento de templates.
-  - 🔑 _[Regra 2]_ A lista de templates deve exibir:
-      Nome do template.  
-      Ícones de ações: "Editar" e "Excluir".
-  - 🔑 _[Regra 3]_ Ao clicar no ícone "Excluir" de um template:
-      O sistema deve exibir uma mensagem de confirmação: "Tem certeza de que deseja excluir o template 'Avaliação 1'?"
-      Caso confirmado, o template deve ser removido da lista, e a mensagem "Template 'Avaliação 1' excluído com sucesso" deve ser exibida.
+  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
+  - 🔑 _[Regra 2]_
 
 - **Funcionalidade 9: Sistema de gerenciamento por departamento- Cauã Lima**  
   **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ A página de resultados deve apresentar filtros obrigatórios para:
-Código da Turma: Identificador único da turma (e.g., "CIC1024").
-Semestre: Período acadêmico correspondente (e.g., "2024.1").
-  - 🔑 _[Regra 2]_ O administrador deve ser capaz de aplicar os filtros "Código" e "Semestre" para visualizar os resultados.
-Caso os filtros sejam aplicados com sucesso:
-Exibir os resultados correspondentes ao código e semestre selecionados.
-Caso nenhum dado seja encontrado para os filtros aplicados:
-Exibir mensagem: "Nenhum dado encontrado para os filtros aplicados."
-Exibir uma tabela de resultados vazia.
+  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
+  - 🔑 _[Regra 2]_
 
 - **Funcionalidade 10: Criar formulário de avaliação- Cauã Lima**  
   **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ Apenas administradores autenticados podem acessar a funcionalidade de envio de formulários.
-  - 🔑 _[Regra 2]_ A página de envio de formulários deve carregar:
-Lista de templates disponíveis.
-Filtros de seleção, como "Código" (da turma) e "Semestre".
-  - 🔑 _[Regra 3]_ A lista de templates deve exibir apenas templates ativos e disponíveis.
-  - 🔑 _[Regra 4]_ O administrador deve aplicar filtros para selecionar a turma específica, incluindo:
-Código da Turma: Representa a identificação única de cada turma (e.g., "CIC1024").
-Semestre: Representa o período acadêmico (e.g., "2024.1").
-Se não houver resultados para os filtros aplicados, o sistema deve exibir:
-Mensagem: "Nenhuma turma encontrada para os filtros aplicados."
-  - 🔑 _[Regra 5]_ Após selecionar um template e aplicar os filtros, o administrador pode clicar em "Enviar Formulário".
-Caso o envio seja bem-sucedido:
-Exibir a mensagem: "Formulário enviado com sucesso!"
-Caso ocorra uma falha no envio:
-O formulário não deve ser enviado.
+  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
+  - 🔑 _[Regra 2]_
 
 - **Funcionalidade 11: Visualização de formularios para responder- Gustavo Freitas**  
   **Regras de Negócio**:
@@ -201,46 +176,20 @@ O formulário não deve ser enviado.
   - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
   - 🔑 _[Regra 2]_
 
-- **Funcionalidade 14: Visualização de resultados dos formulários - Mateus Lucas**  
-
+- **Funcionalidade 14: Visualização de resultados dos formulários- Mateus Lucas**  
   **Regras de Negócio**:
-  - 🔑 **Permissão de Acesso**:  
-  Apenas um **Administrador** pode acessar a funcionalidade de visualização dos resultados dos formulários.  
-  - 🔑 **Geração de Relatório**:  
-  O **Administrador** pode **gerar relatórios** a partir das respostas de um formulário.  
-  Ao clicar no botão **"gerar relatório"**, o sistema deve **criar o relatório** com base nas respostas presentes no banco de dados.  
-  O relatório gerado deve ser **exibido ao Administrador**.  
-  - 🔑 **Tratamento de Erros**:  
-  Se não houver **dados suficientes** para gerar um relatório (por exemplo, se as respostas dos formulários não forem suficientes), o sistema deve 
-  **exibir uma mensagem de erro** informando a falha.  
-  O sistema deve **exibir a página inicial** de visualização dos formulários novamente após a falha na geração do relatório.  
+  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
+  - 🔑 _[Regra 2]_
 
-- **Funcionalidade 15: Atualizar base de dados com os dados do SIGAA - Mateus Lucas**  
-
+- **Funcionalidade 15: Atualizar base de dados com os dados do SIGAA- Mateus Lucas**  
   **Regras de Negócio**:
-  - 🔑 **Autenticação e Permissão**:  
-  Apenas um **Administrador** tem permissão para alterar dados no sistema.  
-  - 🔑 **Atualização de Dados**:  
-  O **Administrador** pode selecionar um dado específico no sistema (exemplo: `rootPassword`) e **atualizá-lo**.  
-  O dado deve ser **modificado corretamente** no banco de dados com a nova informação fornecida.  
-  Caso a alteração seja bem-sucedida, o sistema deve **informar o Administrador** que a alteração foi realizada com sucesso.  
-  - 🔑 **Tratamento de Erros**:  
-  Se ocorrer um erro no banco de dados ao tentar realizar a alteração, o sistema deve **notificar o Administrador** com uma mensagem de erro.  
+  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
+  - 🔑 _[Regra 2]_
 
-- **Funcionalidade 16: Criar template de formulário - Mateus Lucas**  
-
+- **Funcionalidade 16: Criar template de formulário- Mateus Lucas**  
   **Regras de Negócio**:
-  - 🔑 **Permissão de Acesso**:  
-  Apenas um **Administrador** pode criar templates de formulários no sistema.  
-  - 🔑 **Criação de Templates**:  
-  O **Administrador** deve **fornecer as questões** para o novo template de formulário.  
-  O template é criado ao clicar no botão **"criar template"**.  
-  Após a criação, o sistema deve **exibir o template de formulário** criado, com as questões fornecidas.  
-  - 🔑 **Validação de Dados**:  
-  O sistema deve validar se **há questões suficientes** para criar o template.  
-  Se o **Administrador** tentar criar um template sem questões suficientes, o sistema deve **exibir uma mensagem de erro** informando que não é possível 
-  criar o template.  
-  O template deve ser exibido para o **Administrador** com a opção de adicionar mais questões, caso necessário.  
+  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
+  - 🔑 _[Regra 2]_
 
 ### 3️⃣ **Qual a política de branching utilizada pelo grupo?**
 
