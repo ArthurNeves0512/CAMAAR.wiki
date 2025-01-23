@@ -162,13 +162,31 @@ Exibir mensagem: "Nenhum dado encontrado para os filtros aplicados.”
 
 - **Funcionalidade 9: Sistema de gerenciamento por departamento- Cauã Lima**  
   **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
-  - 🔑 _[Regra 2]_
+  - 🔑 _[Regra 1]_ Apenas administradores autenticados podem acessar a funcionalidade de envio de formulários.
+  - 🔑 _[Regra 2]_ A página de envio de formulários deve carregar:
+Lista de templates disponíveis.
+Filtros de seleção, como "Código" (da turma) e "Semestre".
+  - 🔑 _[Regra 3]_ A lista de templates deve exibir apenas templates ativos e disponíveis.
+  - 🔑 _[Regra 4]_ O administrador deve aplicar filtros para selecionar a turma específica, incluindo:
+Código da Turma: Representa a identificação única de cada turma (e.g., "CIC1024").
+Semestre: Representa o período acadêmico (e.g., "2024.1").
+  - 🔑 _[Regra 5]_ Se não houver resultados para os filtros aplicados, o sistema deve exibir:
+Mensagem: "Nenhuma turma encontrada para os filtros aplicados.”
 
 - **Funcionalidade 10: Criar formulário de avaliação- Cauã Lima**  
   **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
-  - 🔑 _[Regra 2]_
+  - 🔑 _[Regra 1]_ Apenas administradores autenticados podem acessar a funcionalidade de envio de formulários.
+  - 🔑 _[Regra 2]_ A página de envio de formulários deve carregar:
+Lista de templates disponíveis.
+Filtros de seleção, como "Código" (da turma) e "Semestre".
+  - 🔑 _[Regra 3]_ A lista de templates deve exibir apenas templates ativos e disponíveis.
+  - 🔑 _[Regra 4]_ O administrador deve aplicar filtros para selecionar a turma específica, incluindo:
+Código da Turma: Representa a identificação única de cada turma (e.g., "CIC1024").
+Semestre: Representa o período acadêmico (e.g., "2024.1").
+  - 🔑 _[Regra 5]_ Se não houver resultados para os filtros aplicados, o sistema deve exibir:
+Mensagem: "Nenhuma turma encontrada para os filtros aplicados.”
+  - 🔑 _[Regra 6]_ Depois que o administrador aplicou os filtros, deve aparecer as turmas que ele deseja enviar os formulário de avaliação.
+  - 🔑 _[Regra 7]_ Por fim, o administrador seleciona a turma e faz o envio do formulário.
 
 - **Funcionalidade 11: Visualização de formularios para responder- Gustavo Freitas**  
   **Regras de Negócio**:
