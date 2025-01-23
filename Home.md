@@ -149,8 +149,16 @@ O projeto visa a criação de um Sistema para avaliação de atividades acadêmi
 
 - **Funcionalidade 8: Visualização dos templates criados- Cauã Lima**  
   **Regras de Negócio**:
-  - 🔑 _[Regra 1]_ Só será executada a consulta de busca dos dados nas sequintes condições: caso não exista materias ou tenha se passado 1 mês desde a ultima consulta
-  - 🔑 _[Regra 2]_
+  - 🔑 _[Regra 1]_ Apenas administradores autenticados podem acessar a página de resultados das avaliações.
+  - 🔑 _[Regra 2]_ página de resultados deve apresentar filtros obrigatórios para:
+Código da Turma: Identificador único da turma (e.g., "CIC1024").
+Semestre: Período acadêmico correspondente (e.g., "2024.1").
+  - 🔑 _[Regra 3]_ Os filtros devem ser exibidos imediatamente ao carregar a página.
+O administrador deve ser capaz de aplicar os filtros "Código" e "Semestre" para visualizar os resultados.
+  - 🔑 _[Regra 4]_ Caso os filtros sejam aplicados com sucesso:
+Exibir os resultados correspondentes ao código e semestre selecionados.
+  - 🔑 _[Regra 5]_ Caso nenhum dado seja encontrado para os filtros aplicados:
+Exibir mensagem: "Nenhum dado encontrado para os filtros aplicados.”
 
 - **Funcionalidade 9: Sistema de gerenciamento por departamento- Cauã Lima**  
   **Regras de Negócio**:
